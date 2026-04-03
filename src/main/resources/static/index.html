@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Chat App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+        <div class="chat-box">
+            <h1>Basic Chat</h1>
+            <p class="small-text">Simple public room for everyone</p>
+
+            <div class="top-controls">
+                <input type="text" id="username" placeholder="Enter your name">
+                <button id="save-name">Save Name</button>
+            </div>
+
+            <div id="status" class="status">Not connected yet</div>
+
+            <div id="messages" class="messages"></div>
+
+            <div class="bottom-controls">
+                <input type="text" id="message" placeholder="Write a message">
+                <button id="send-button">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
