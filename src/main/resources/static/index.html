@@ -3,27 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Basic Chat App</title>
+    <title>Basic WebSocket Chat</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="page">
         <div class="chat-box">
-            <h1>Basic Chat</h1>
-            <p class="small-text">Simple public room for everyone</p>
+            <h1>Basic Chat Socket</h1>
+            <p class="small-text">Backend-first chat with room roles and typing events</p>
 
-            <div class="top-controls">
+            <div class="top-controls two-row">
+                <input type="text" id="room-id" placeholder="Room id" value="main-room">
                 <input type="text" id="username" placeholder="Enter your name">
-                <button id="save-name">Save Name</button>
+                <button id="connect-button">Connect</button>
             </div>
 
             <div id="status" class="status">Not connected yet</div>
+            <div id="role-box" class="status">Role: unknown</div>
+            <div id="typing-box" class="typing-box"></div>
+
+            <div class="members-panel">
+                <div class="panel-title">Members</div>
+                <div id="members" class="members"></div>
+            </div>
 
             <div id="messages" class="messages"></div>
 
-            <div class="bottom-controls">
+            <div class="bottom-controls two-row">
+                <select id="message-type">
+                    <option value="TEXT">Text</option>
+                    <option value="AUDIO">Audio</option>
+                    <option value="DOCUMENT">Document</option>
+                </select>
                 <input type="text" id="message" placeholder="Write a message">
-                <button id="send-button">Send</button>
+            </div>
+
+            <div class="bottom-controls two-row">
+                <input type="text" id="file-name" placeholder="Optional file name">
+                <input type="text" id="file-url" placeholder="Optional file url">
+            </div>
+
+            <div class="bottom-controls">
+                <button id="send-button">Send Message</button>
             </div>
         </div>
     </div>
